@@ -1,0 +1,77 @@
+Title: 
+  Stata2Mplus conversion for bmi.dta
+  List of variables converted shown below
+
+  h4bmi : S27 BMI -W4
+  h5bmi : BMI (KG/M2) -W5
+  black : 
+  white : 
+  h1bmi : 
+  h2bmi : 
+  h3bmi : 
+  h5cogdemand : 
+  h5jobdeman : 
+  h5jobcontrol : 
+  h3cogdemand : 
+  h3jobdeman : 
+  h3jobcontrol : 
+  h4cogdemand : 
+  h4jobdeman : 
+  h4jobcontrol : 
+  h3inc : RECODE of h3ec4 (S15Q4 INCOME FROM EARNINGS 2000/2001-W3)
+  h4inc : RECODE of h4ec2 (S12Q2 INCOME PERS EARNINGS 06/07/08-W4)
+  h5inc : S4Q1 INCOME PERS EARNINGS 16/17-W5
+  h4ed : RECODE of h4ed2 (S9Q2 HIGHEST EDU LVL ACHIEVED TO DATE-W4)
+  h3ed : RECODE of h3ed1 (S7Q1 HIGHEST GRADE COMPLETED REG/SCH-W3)
+  h5ed : RECODE of h5od11 (S1Q11 HIGHEST EDU ACHIEVED TO DATE-W5)
+  h1ed : RECODE of h1gi21 (S1Q21 WHY NOT IN SCHOOL-W1)
+  h2ed : RECODE of h2gi10 (S1Q10 WHY NOT IN SCHOOL-W2)
+  h1age : 
+  h2age : 
+  h3age : 
+  h4age : 
+  h5age : 
+  hispanic : 
+  others : 
+  female : 
+  id : 
+ 
+Data:
+  File is bmi.dat ;
+Variable:
+  Names are 
+       h4bmi h5bmi black white h1bmi h2bmi h3bmi sad_1 sad_2 sad_3 sad_4
+     sad_5 dep_1 dep_2 dep_3 dep_4 dep_5 happy_1 happy_2 happy_3 happy_4
+     happy_5 opt_1 opt_2 opt_4 opt_5 opt_3 respect_1 respect_2 respect_4
+     respect_5 respect_3 hlth_1 hlth_2 hlth_3 hlth_4 hlth_5 pinc fed h1inc
+     h2inc_raw h2inc h3inc h4inc h5inc h4ed h3ed h5ed h1ed h2ed h1age h2age
+     h3age h4age h5age delay_2 delay_3 delay_4 delay_5 hispanic others
+     female id h1work h2work h3work h4work h5work ses_group h3jobcontrol
+     h4jobcontrol h5jobcontrol h3cogdemand h4cogdemand h5cogdemand h3jobdeman
+     h4jobdeman h5jobdeman ;
+      USEVARIABLES ARE   h1bmi h2bmi h3bmi h4bmi h5bmi h1age delay_2 delay_3
+       delay_4 delay_5
+      female pinc fed black
+      hispanic others     ;
+      idvariable is id ;  
+  Missing are all (-9999) ; 
+Analysis: 
+ estimator  = mlr ; 
+  MODEL: 
+ i s | h1bmi@0 h2bmi h3bmi h4bmi h5bmi@1 ;
+ h2bmi on delay_2 ;
+ h3bmi on delay_3  ;
+ h4bmi on delay_4 ;
+ h5bmi on delay_5  ; 
+ i s on female pinc fed black
+      hispanic others  h1age ; 
+   OUTPUT: 
+    svalues  ;
+	stdyx ; !Standardized loadings
+	residual ; !Request residuals
+    tech11 ;
+
+    SAVEDATA:
+  FILE = bmi_residuals_ses_ver2.txt;
+    SAVE = FSCORES ;
+  FORMAT = FREE;
